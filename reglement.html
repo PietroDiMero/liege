@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Règlement – LIEGE CITY</title>
+  <meta name="description" content="Règlement officiel du serveur LIEGE CITY – Phase Test." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-rules">
+  <header class="site-header">
+    <div class="wrapper">
+      <h1 class="logo">LIEGE CITY<span class="tag-phase">Phase Test</span></h1>
+      <div id="main-nav-root"></div>
+    </div>
+  </header>
+  <main class="wrapper">
+    <section id="reglement" class="bloc">
+      <h2>Règlement</h2>
+  <p class="intro">Règlement officiel. (Chargé dynamiquement)</p>
+  <div id="rules-container" class="rules fancy-rules"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrapper small">
+      <p>&copy; <span id="year"></span> LIEGE CITY.</p>
+    </div>
+  </footer>
+  <script>
+    // Chargement dynamique des règles via API (fallback seed)
+    (async function(){
+      const target = document.getElementById('rules-container');
+      target.innerHTML = '<p style="opacity:.6;font-size:.7rem;">Chargement...</p>';
+      try {
+        const r = await fetch('/api/rules');
+        const data = await r.json();
+        const rules = data.rules || [];
+        target.innerHTML = rules.map(block => renderBlock(block)).join('') || '<p>Aucune règle.</p>';
+      } catch(e){
+        target.innerHTML = '<p style="color:#ff8080;font-size:.75rem;">Erreur de chargement</p>';
+      }
+      function renderBlock(block){
+        return `<article class="rule-block enhanced">
+          <header class="rb-header"><h3>${escapeHTML(block.titre)}</h3></header>
+          <ol class="rb-points">${block.points.map((p,i)=>{ const sous = block.sousPoints && block.sousPoints[i] && block.sousPoints[i].length ? `<ul class="rb-sub">${block.sousPoints[i].map(li=>`<li>${escapeHTML(li)}</li>`).join('')}</ul>`: ''; return `<li>${escapeHTML(p)}${sous}</li>`; }).join('')}</ol>
+        </article>`;
+      }
+      function escapeHTML(str){ return String(str).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s]||s)); }
+    })();
+  </script>
+  <script type="module" src="script/nav.js"></script>
+  <script src="script/site.js"></script>
+</body>
+</html>

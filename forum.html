@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Forum & Candidatures – LIEGE CITY</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-forum">
+  <header class="site-header">
+    <div class="wrapper">
+      <h1 class="logo">LIEGE CITY<span class="tag-phase">Phase Test</span></h1>
+      <div id="main-nav-root"></div>
+      <div id="auth-zone" style="margin-left:12px"></div>
+    </div>
+  </header>
+  <main class="wrapper forum-wrapper">
+    <h2 class="forum-title">Forum & Candidatures</h2>
+  <p class="forum-intro">Centre d'aide et améliorations sont publics. Les candidatures (Staff / Légal / Illégal) sont privées: seul toi et le staff voyez ta candidature; les réponses staff apparaissent comme "Staff".</p>
+
+    <div class="forum-tabs" role="tablist" aria-label="Catégories forum">
+      <button class="forum-tab active" data-cat="staff">Candidatures Staff</button>
+      <button class="forum-tab" data-cat="aide">Centre d'aide</button>
+      <button class="forum-tab" data-cat="amelio">Améliorations</button>
+      <button class="forum-tab" data-cat="legal">Candidatures Légal</button>
+      <button class="forum-tab" data-cat="illegal">Candidatures Illégal</button>
+    </div>
+
+    <section class="forum-actions">
+      <form id="new-thread-form" autocomplete="off" class="forum-form" aria-label="Nouveau sujet">
+        <div id="generic-thread-fields" class="generic-fields">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:.6rem;font-weight:600;letter-spacing:.55px;text-transform:uppercase;color:var(--muted);">
+            Titre du sujet
+            <input type="text" name="title" id="thread-title" placeholder="Titre du sujet" required maxlength="120" />
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:.6rem;font-weight:600;letter-spacing:.55px;text-transform:uppercase;color:var(--muted);">
+            Message
+            <textarea name="content" id="thread-content" placeholder="Décris ton message..." required rows="4" maxlength="4000"></textarea>
+          </label>
+        </div>
+        <input type="hidden" name="category" id="thread-category" value="staff" />
+        <!-- Champs spécifiques candidature Staff -->
+        <fieldset id="staff-extra-fields" class="staff-extra" aria-label="Champs candidature Staff" >
+          <legend style="font-size:.7rem;letter-spacing:.6px;font-weight:700;opacity:.75;text-transform:uppercase;">Formulaire Candidature Staff Liège City</legend>
+          <label>Discord + ID (ex: Pseudo#0000 / UID) *
+            <input name="discord_tag" type="text" maxlength="80" required placeholder="Votre Discord + ID" />
+          </label>
+          <label>ID UNIQUE (Steam / Rockstar / FiveM) *
+            <input name="unique_id" type="text" maxlength="120" required placeholder="Identifiant unique" />
+          </label>
+          <label>Présentation HRP *
+            <textarea name="pres_hrp" rows="3" maxlength="1200" required placeholder="Âge, dispo, compétences..."></textarea>
+          </label>
+          <label>Expérience STAFF (où / quel poste)
+            <textarea name="exp_staff" rows="2" maxlength="1000" placeholder="Serveurs, rôles, durée..."></textarea>
+          </label>
+          <label>Vos motivations *
+            <textarea name="motivations" rows="3" maxlength="1200" required placeholder="Pourquoi rejoindre le staff ?"></textarea>
+          </label>
+          <label>Depuis quand faites-vous du RolePlay sur FiveM ? *
+            <input name="rp_since" type="text" maxlength="120" required placeholder="Ex: 2 ans (depuis 2023)" />
+          </label>
+            <label>Votre expérience RolePlay sur FiveM *
+              <textarea name="rp_experience" rows="3" maxlength="1200" required placeholder="Types de serveurs, styles de perso..."></textarea>
+            </label>
+          <label>Depuis quand êtes-vous sur Liège City ? *
+            <input name="since_server" type="text" maxlength="120" required placeholder="Ex: 3 mois" />
+          </label>
+          <label>Que faites-vous en RP actuellement ? *
+            <textarea name="current_rp" rows="3" maxlength="1200" required placeholder="Activités / personnage actuel"></textarea>
+          </label>
+          <p style="margin:4px 0 0;font-size:.55rem;opacity:.65;line-height:1.4;">Le contenu final sera généré automatiquement à partir de ces champs. Vérifie avant d'envoyer.</p>
+        </fieldset>
+        <button type="submit" class="btn primary">Publier</button>
+      </form>
+    </section>
+
+    <div id="threads-container" class="threads" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrapper small"><p>&copy; <span id="year"></span> LIEGE CITY – Phase Test.</p></div>
+  </footer>
+  <script type="module" src="script/nav.js"></script>
+  <script src="script/site.js"></script>
+  <script src="script/app.forum.js"></script>
+</body>
+</html>

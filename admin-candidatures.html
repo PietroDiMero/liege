@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Administration – Candidatures</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <div class="wrapper">
+      <h1 class="logo">LIEGE CITY <span class="tag-phase">Admin</span></h1>
+      <div id="main-nav-root"></div>
+      <div id="auth-zone" style="margin-left:12px"></div>
+    </div>
+  </header>
+  <main class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Navigation administration">
+      <h2 class="admin-title">Admin</h2>
+      <nav class="admin-nav"><ul>
+        <li><a href="admin.html" data-admin-link>Utilisateurs</a></li>
+        <li><a href="taches.html" data-admin-link>Tâches</a></li>
+        <li><a href="admin-reglement.html" data-admin-link>Règlement</a></li>
+        <li><a href="admin-forum.html" data-admin-link>Forum</a></li>
+        <li><a href="admin-candidatures.html" class="active" data-admin-link>Candidatures</a></li>
+      </ul></nav>
+    </aside>
+    <section class="admin-content">
+      <h2>Candidatures privées</h2>
+      <p class="intro">Gestion des candidatures Staff / Légal / Illégal. Visible uniquement par le staff. Les réponses staff sont anonymisées côté candidat.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin:0 0 24px;">
+        <button class="btn ghost cand-tab active" data-cat="staff">Staff</button>
+        <button class="btn ghost cand-tab" data-cat="legal">Légal</button>
+        <button class="btn ghost cand-tab" data-cat="illegal">Illégal</button>
+      </div>
+      <div id="cand-list" class="threads"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrapper small"><p>&copy; <span id="year"></span> LIEGE CITY – Phase Test.</p></div></footer>
+  <script type="module" src="script/nav.js"></script>
+  <script src="script/site.js"></script>
+  <script src="script/app.admin.candidatures.js"></script>
+    <script>
+      fetch('/api/me').then(r=>r.json()).then(d=>{
+        const staff = d.user && ['F','CF','A','M','H','S'].includes(d.user.role_code);
+        if(!staff){
+          document.querySelector('.admin-sidebar')?.remove();
+          const layout = document.querySelector('.admin-layout');
+          if(layout){ layout.classList.add('no-admin'); }
+        }
+      }).catch(()=>{});
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.git
+.github
+README*.md
+README.md
+README_DEPLOY.md
+*.log
+node_modules
+data/*.sqlite*
+data/*.db

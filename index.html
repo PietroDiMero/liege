@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>LIEGE CITY – Phase Test</title>
+		<meta name="description" content="LIEGE CITY – Phase Test. Accueil du serveur RP : accès à l'organigramme et au règlement." />
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body class="home">
+		<header class="site-header">
+			<div class="wrapper">
+				<h1 class="logo">LIEGE CITY<span class="tag-phase">Phase Test</span></h1>
+				<div id="main-nav-root"></div>
+				<div id="auth-zone" style="margin-left:12px"></div>
+			</div>
+		</header>
+
+		<!-- Hero supprimé à la demande: la navigation suffit -->
+		<main class="home-foreground">
+			<div class="fg-img-wrap">
+				<div class="hero-welcome">Bienvenue</div>
+				<img src="/public/img/perso.png" alt="Personnage" class="fg-img" loading="lazy" />
+				<div class="hero-fancy-title" aria-hidden="true">Liège City</div>
+			</div>
+		</main>
+
+		<footer class="site-footer">
+			<div class="wrapper small">
+				<p>&copy; <span id="year"></span> LIEGE CITY – Phase Test.</p>
+			</div>
+		</footer>
+		<script type="module" src="script/nav.js"></script>
+		<script src="script/site.js"></script>
+	</body>
+</html>

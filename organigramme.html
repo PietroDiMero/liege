@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Organigramme – LIEGE CITY</title>
+  <meta name="description" content="Organigramme du staff LIEGE CITY – Phase Test." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-org">
+  <header class="site-header">
+    <div class="wrapper">
+      <h1 class="logo">LIEGE CITY<span class="tag-phase">Phase Test</span></h1>
+      <div id="main-nav-root"></div>
+    </div>
+  </header>
+  <main class="wrapper">
+    <section id="organigramme" class="bloc">
+      <h2>Organigramme du Staff</h2>
+  <p class="intro">Gestion hiérarchique des rôles (chargement dynamique depuis la base).</p>
+      <div id="legend" class="legend"></div>
+      <div id="roles-container" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrapper small">
+      <p>&copy; <span id="year"></span> LIEGE CITY.</p>
+    </div>
+  </footer>
+  <!-- data.js supprimé: tout est dynamique -->
+  <script>
+    window.__USE_DYNAMIC_STAFF__ = true;
+  </script>
+  <script src="script/app.organigramme.js"></script>
+  <script type="module" src="script/nav.js"></script>
+  <script src="script/site.js"></script>
+</body>
+</html>

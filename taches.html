@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tâches – LIEGE CITY</title>
+  <meta name="description" content="Tableau des tâches (Kanban) – LIEGE CITY Phase Test." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-tasks admin-page">
+  <header class="site-header">
+    <div class="wrapper">
+      <h1 class="logo">LIEGE CITY<span class="tag-phase">Phase Test</span></h1>
+      <div id="main-nav-root"></div>
+    </div>
+  </header>
+  <main class="admin-layout admin-layout-tasks">
+    <aside class="admin-sidebar" aria-label="Navigation administration">
+      <h2 class="admin-title">Admin</h2>
+      <nav class="admin-nav">
+        <ul>
+          <li><a href="admin.html" data-admin-link>Utilisateurs</a></li>
+          <li><a href="taches.html" data-admin-link>Tâches</a></li>
+          <li><a href="admin-reglement.html" class="active" data-admin-link>Règlement</a></li>
+          <li><a href="admin-forum.html" data-admin-link>Forum</a></li>
+          <li><a href="admin-candidatures.html" data-admin-link>Candidatures</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <section class="admin-content">
+    <section class="bloc">
+      <h2>Tableau des Tâches</h2>
+      <p class="intro">Glisse-dépose les cartes entre les colonnes. Ajoute une tâche en bas du tableau. Les données sont sauvegardées dans ton navigateur (localStorage). Pour réinitialiser: bouton en bas.</p>
+      <div class="task-toolbar">
+        <div class="filters">
+          <input type="text" id="task-filter" placeholder="Filtrer tâches..." aria-label="Filtrer les tâches" />
+          <select id="member-filter" aria-label="Filtrer par membre">
+            <option value="">-- Membre --</option>
+          </select>
+          <select id="status-filter" aria-label="Filtrer par statut">
+            <option value="">-- Statut --</option>
+            <option value="todo">À faire</option>
+            <option value="doing">En cours</option>
+            <option value="done">Terminé</option>
+          </select>
+        </div>
+  <!-- Export / import supprimés -->
+      </div>
+      <div class="tasks-layout">
+        <div class="kanban" id="kanban" aria-live="polite"></div>
+        <aside class="staff-pool" id="staff-pool" aria-label="Liste des membres staff pour assignation">
+          <h3>Membres</h3>
+          <div class="staff-filter-row">
+            <input type="text" id="staff-filter" placeholder="Filtrer..." aria-label="Filtrer les membres" />
+          </div>
+          <div class="staff-list" id="staff-list"></div>
+          <p class="hint">Glisse un membre sur une tâche pour l'assigner.</p>
+          <div class="unassigned" id="unassigned-block" aria-live="polite">
+            <h4 class="unassigned-title">Membres sans tâche</h4>
+            <div class="unassigned-list" id="unassigned-list"></div>
+          </div>
+          <div class="assigned" id="assigned-block" aria-live="polite">
+            <h4 class="assigned-title">Membres avec tâche</h4>
+            <div class="assigned-list" id="assigned-list"></div>
+          </div>
+        </aside>
+      </div>
+      <form id="add-task-form" class="task-form" autocomplete="off" aria-label="Ajouter une tâche">
+        <h3>Ajouter une tâche</h3>
+        <div class="fields">
+          <label>Titre <input name="title" required maxlength="80" placeholder="Ex: Recruter modérateurs"/></label>
+          <label>Catégorie <input name="category" required maxlength="60" placeholder="Ex: Support"/></label>
+          <label>Priorité
+            <select name="priority">
+              <option value="norm" selected>Normale</option>
+              <option value="high">Haute</option>
+              <option value="low">Basse</option>
+            </select>
+          </label>
+          <label>Membres
+            <select name="members" id="members-select" multiple size="6" aria-label="Sélectionner les membres">
+              <!-- options injectées par JS -->
+            </select>
+            <span style="font-size:.6rem;opacity:.7;line-height:1.4;">Astuce: Cmd/Ctrl + clic pour multi‑sélection. Sur mobile: toucher les entrées.</span>
+          </label>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="btn primary" type="submit">Ajouter</button>
+          </div>
+        </div>
+      </form>
+      <div class="task-actions">
+        <button id="reset-tasks" class="btn ghost" type="button">Réinitialiser les tâches</button>
+      </div>
+    </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrapper small">
+      <p>&copy; <span id="year"></span> LIEGE CITY.</p>
+    </div>
+  </footer>
+  <!-- data.js supprimé: tâches et staff dynamiques -->
+  <script src="script/app.taches.js"></script>
+  <script type="module" src="script/nav.js"></script>
+  <script src="script/site.js"></script>
+  <script>
+    // Cacher la sidebar si utilisateur non admin
+    fetch('/api/me').then(r=>r.json()).then(d=>{
+      const adminOk = d.user && ['F','CF','A','M','H','S'].includes(d.user.role_code);
+      if(!adminOk){
+        document.querySelector('.admin-sidebar')?.remove();
+        const layout = document.querySelector('.admin-layout');
+        if(layout){ layout.classList.add('no-admin'); }
+      }
+    }).catch(()=>{});
+  </script>
+</body>
+</html>

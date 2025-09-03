@@ -1,0 +1,25 @@
+{
+  "name": "liege-city-site",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+  "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "migrate": "node server/scripts/migrate.js",
+  "seed:roles": "node server/scripts/seedRoles.js",
+  "users": "node server/scripts/showUsers.js",
+  "grant:role": "node server/scripts/grantAdmin.js",
+  "roles": "node server/scripts/showRoles.js",
+  "schema": "node server/scripts/showSchema.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "connect-sqlite3": "^0.9.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.17.3",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}

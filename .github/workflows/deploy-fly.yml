@@ -1,0 +1,68 @@
+name: Deploy to Fly.io
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    name: Production Deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Fly CLI
+        uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy (main/master)
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          flyctl deploy --remote-only
+
+  preview:
+    name: Preview Deploy
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Fly CLI
+        uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Derive preview app name
+        id: names
+        run: |
+          # slug branch (lowercase, replace non alnum by -)
+          BRANCH="${GITHUB_HEAD_REF:-${GITHUB_REF##*/}}"
+          SLUG=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | sed -E 's/^-|-$//g' | cut -c1-30)
+          echo "slug=$SLUG" >> $GITHUB_OUTPUT
+          echo "preview_app=liege-city-site-pr-$SLUG" >> $GITHUB_OUTPUT
+      - name: Ensure preview app exists
+        env:
+            FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          APP=${{ steps.names.outputs.preview_app }}
+          if flyctl apps list --json | grep -q "$APP"; then
+            echo "App $APP existe déjà"
+          else
+            flyctl apps create "$APP" || true
+          fi
+      - name: Deploy preview
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          APP=${{ steps.names.outputs.preview_app }}
+          # Utilise le même fly.toml mais override le nom à la volée
+          sed "s/^app = \".*\"/app = \"$APP\"/" fly.toml > fly.preview.toml
+          flyctl deploy --config fly.preview.toml --remote-only --strategy immediate --auto-confirm
+      - name: Comment URL
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          recreate: true
+          message: |
+            🚀 Preview déployée : https://${{ steps.names.outputs.preview_app }}.fly.dev
+            (Se mettra à jour à chaque push sur cette PR)
